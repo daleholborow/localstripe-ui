@@ -1,0 +1,20 @@
+server {
+    listen 8080;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # SPA fallback - all non-file routes serve index.html
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Reverse proxy to localstripe API
+    # LOCALSTRIPE_URL is substituted at container startup via envsubst
+    # Default: http://localhost:8420
+    location /stripe/ {
+        proxy_pass ${LOCALSTRIPE_URL}/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}

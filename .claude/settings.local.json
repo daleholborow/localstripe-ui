@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" -H \"Authorization: Bearer sk_test_12345\" http://localhost:8420/v1/prices)",
+      "Read(//d/_G/iayos/**)",
+      "WebFetch(domain:raw.githubusercontent.com)"
+    ]
+  }
+}

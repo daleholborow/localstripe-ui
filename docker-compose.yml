@@ -1,0 +1,14 @@
+services:
+  localstripe:
+    image: adrienverge/localstripe:latest
+    ports:
+      - "8420:8420"
+
+  admin:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - LOCALSTRIPE_URL=http://localstripe:8420
+    depends_on:
+      - localstripe
